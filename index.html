@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="preload" as="image" href="backgroundimg.jpeg" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Free Fire Tournament Registration</title>
+  <link rel="preload" as="image" href="backgroundimg.png" />
   <style>
     * {
       margin: 0;
@@ -30,8 +30,14 @@
     body {
       min-height: 100vh;
       color: #ffffff;
-      padding: 20px 14px 40px;
+      padding: 20px 14px 30px;
       overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .main-content {
+      flex: 1;
     }
 
     .container {
@@ -99,7 +105,10 @@
       color: #ff5252;
     }
 
-    input {
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="password"] {
       width: 100%;
       padding: 11px 13px;
       border-radius: 8px;
@@ -118,6 +127,42 @@
     input:focus {
       border-color: #ff9800;
       background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Privacy Policy Checkbox Row */
+    .policy-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 14px 0 16px;
+      font-size: 13.5px;
+      color: #e0e0e0;
+      line-height: 1.45;
+    }
+
+    .policy-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: #ff9800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .policy-check label {
+      margin: 0;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .policy-link {
+      color: #ff9800;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .policy-link:hover {
+      color: #ffb74d;
     }
 
     .btn {
@@ -309,118 +354,160 @@
     tr:hover {
       background: rgba(255, 255, 255, 0.05);
     }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      padding: 14px 10px;
+      font-size: 13px;
+      color: #ccc;
+      background: rgba(18, 18, 24, 0.78);
+      border-top: 1px solid rgba(255, 152, 0, 0.28);
+      border-radius: 10px;
+      max-width: 960px;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    footer a {
+      color: #ff9800;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
 
-  <!-- HOME SECTION (PLAYER REGISTRATION + ADMIN LOGIN) -->
-  <div id="homeSection" class="container">
-    <div class="header">
-      <h1>Free Fire Tournament</h1>
-      <p>Official Player Registration Portal</p>
+  <div class="main-content">
+    <!-- HOME SECTION (PLAYER REGISTRATION + ADMIN LOGIN) -->
+    <div id="homeSection" class="container">
+      <div class="header">
+        <h1>Free Fire Tournament</h1>
+        <p>Official Player Registration Portal</p>
+      </div>
+
+      <!-- Player Registration Card -->
+      <div class="card">
+        <h2>Player Registration</h2>
+        <form id="regForm">
+          <div class="form-group">
+            <label for="ffUid">FF UID (Main) <span class="req">*</span></label>
+            <input type="text" id="ffUid" placeholder="Enter your Free Fire UID" required />
+          </div>
+
+          <div class="form-group">
+            <label for="playerName">Player Name <span class="req">*</span></label>
+            <input type="text" id="playerName" placeholder="Enter your full name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="whatsappNo">Mobile / WhatsApp Number <span class="req">*</span></label>
+            <input type="tel" id="whatsappNo" placeholder="10-digit WhatsApp number" maxlength="10" required />
+          </div>
+
+          <div class="form-group">
+            <label for="playerEmail">Email (Optional)</label>
+            <input type="email" id="playerEmail" placeholder="Enter email (optional)" />
+          </div>
+
+          <!-- Privacy Policy Checkbox with Link -->
+          <div class="policy-check">
+            <input type="checkbox" id="acceptPolicy" required />
+            <label for="acceptPolicy">
+              I accept the <a href="privacy.html" target="_blank" class="policy-link">Privacy &amp; Policy</a> (Aapka data bilkul safe hai).
+            </label>
+          </div>
+
+          <button type="submit" id="regBtn" class="btn btn-primary">Register Now</button>
+          <div id="regMsg" class="msg"></div>
+        </form>
+      </div>
+
+      <!-- Admin Login Box -->
+      <div class="card">
+        <h2>Only for Tournament Admin</h2>
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label for="adminUser">Admin Username</label>
+            <input type="text" id="adminUser" placeholder="Enter admin username" required />
+          </div>
+
+          <div class="form-group">
+            <label for="adminPass">Admin Password</label>
+            <input type="password" id="adminPass" placeholder="Enter admin password" required />
+          </div>
+
+          <button type="submit" class="btn btn-admin">Admin Login</button>
+          <div id="loginMsg" class="msg"></div>
+        </form>
+      </div>
+
+      <!-- WhatsApp Channel Link -->
+      <a href="https://whatsapp.com/channel/0029VbEUkrd89inkDEX2ij2n" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+        Join WhatsApp Channel
+      </a>
     </div>
 
-    <!-- Player Registration Card -->
-    <div class="card">
-      <h2>Player Registration</h2>
-      <form id="regForm">
-        <div class="form-group">
-          <label for="ffUid">FF UID (Main) <span class="req">*</span></label>
-          <input type="text" id="ffUid" placeholder="Enter your Free Fire UID" required />
+    <!-- ADMIN DASHBOARD SECTION -->
+    <div id="adminSection" class="admin-container hidden">
+      <div class="header">
+        <h1>Tournament Admin Panel</h1>
+        <p>Registered Players List &amp; FF UID Search</p>
+      </div>
+
+      <div class="card">
+        <div class="admin-topbar">
+          <span class="badge" id="totalPlayersBadge">Total Players: 0</span>
+          <div class="admin-actions">
+            <button class="btn btn-sm btn-refresh" onclick="loadAdminPlayers()">Refresh</button>
+            <button class="btn btn-sm btn-danger" onclick="logoutAdmin()">Logout</button>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="playerName">Player Name <span class="req">*</span></label>
-          <input type="text" id="playerName" placeholder="Enter your full name" required />
+        <!-- FF UID Search Box -->
+        <div class="search-row">
+          <input type="text" id="searchUidInput" placeholder="Search player by FF UID only..." />
+          <button class="btn btn-primary" onclick="searchByUid()">Search</button>
         </div>
 
-        <div class="form-group">
-          <label for="whatsappNo">Mobile / WhatsApp Number <span class="req">*</span></label>
-          <input type="tel" id="whatsappNo" placeholder="10-digit WhatsApp number" maxlength="10" required />
-        </div>
+        <div id="searchResultBox" class="search-result-box"></div>
 
-        <div class="form-group">
-          <label for="playerEmail">Email (Optional)</label>
-          <input type="email" id="playerEmail" placeholder="Enter email (optional)" />
+        <!-- All Players Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Tournament ID</th>
+                <th>FF UID</th>
+                <th>Name</th>
+                <th>WhatsApp No.</th>
+                <th>Email</th>
+                <th>Registered On</th>
+              </tr>
+            </thead>
+            <tbody id="playersTableBody">
+              <tr>
+                <td colspan="7" style="text-align:center;">Loading players...</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-
-        <button type="submit" id="regBtn" class="btn btn-primary">Register Now</button>
-        <div id="regMsg" class="msg"></div>
-      </form>
+      </div>
     </div>
-
-    <!-- Admin Login Box -->
-    <div class="card">
-      <h2>Only for Tournament Admin</h2>
-      <form id="adminLoginForm">
-        <div class="form-group">
-          <label for="adminUser">Admin Username</label>
-          <input type="text" id="adminUser" placeholder="Enter admin username" required />
-        </div>
-
-        <div class="form-group">
-          <label for="adminPass">Admin Password</label>
-          <input type="password" id="adminPass" placeholder="Enter admin password" required />
-        </div>
-
-        <button type="submit" class="btn btn-admin">Admin Login</button>
-        <div id="loginMsg" class="msg"></div>
-      </form>
-    </div>
-
-    <!-- WhatsApp Channel Link -->
-    <a href="https://whatsapp.com/channel/0029VbEUkrd89inkDEX2ij2n" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
-      Join WhatsApp Channel
-    </a>
   </div>
 
-  <!-- ADMIN DASHBOARD SECTION -->
-  <div id="adminSection" class="admin-container hidden">
-    <div class="header">
-      <h1>Tournament Admin Panel</h1>
-      <p>Registered Players List & FF UID Search</p>
-    </div>
-
-    <div class="card">
-      <div class="admin-topbar">
-        <span class="badge" id="totalPlayersBadge">Total Players: 0</span>
-        <div class="admin-actions">
-          <button class="btn btn-sm btn-refresh" onclick="loadAdminPlayers()">Refresh</button>
-          <button class="btn btn-sm btn-danger" onclick="logoutAdmin()">Logout</button>
-        </div>
-      </div>
-
-      <!-- FF UID Search Box -->
-      <div class="search-row">
-        <input type="text" id="searchUidInput" placeholder="Search player by FF UID only..." />
-        <button class="btn btn-primary" onclick="searchByUid()">Search</button>
-      </div>
-
-      <div id="searchResultBox" class="search-result-box"></div>
-
-      <!-- All Players Table -->
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Tournament ID</th>
-              <th>FF UID</th>
-              <th>Name</th>
-              <th>WhatsApp No.</th>
-              <th>Email</th>
-              <th>Registered On</th>
-            </tr>
-          </thead>
-          <tbody id="playersTableBody">
-            <tr>
-              <td colspan="7" style="text-align:center;">Loading players...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
+  <!-- Copyright Footer -->
+  <footer>
+    &copy; 2027 <strong>Sigma Hack Product</strong>. All Rights Reserved. |
+    <a href="privacy.html" target="_blank">Privacy &amp; Policy</a>
+  </footer>
 
   <script>
     // ========================================================
@@ -428,7 +515,7 @@
     // ========================================================
     const FIREBASE_DB_URL = "https://ff-tournament-fa2f3-default-rtdb.asia-southeast1.firebasedatabase.app";
 
-    // Admin Login ID & Password (Aap ise apni marzi se badal sakte hain)
+    // Admin Login ID & Password
     const ADMIN_USERNAME = "admin";
     const ADMIN_PASSWORD = "ffadmin123";
 
@@ -492,7 +579,13 @@
       const name = document.getElementById("playerName").value.trim();
       const mobile = document.getElementById("whatsappNo").value.replace(/\D/g, "").trim();
       const email = document.getElementById("playerEmail").value.trim();
+      const acceptPolicy = document.getElementById("acceptPolicy").checked;
       const regBtn = document.getElementById("regBtn");
+
+      if (!acceptPolicy) {
+        showMessage("regMsg", "Please accept the Privacy & Policy before registering.", "error");
+        return;
+      }
 
       if (!uid || !name || mobile.length !== 10) {
         showMessage("regMsg", "Please enter valid FF UID, Name aur 10-digit WhatsApp number.", "error");
@@ -573,7 +666,6 @@
 
       try {
         cachedPlayers = await fetchAllPlayers();
-        // Sort by Tournament ID
         cachedPlayers.sort((a, b) => (a.tournamentId || "").localeCompare(b.tournamentId || ""));
 
         document.getElementById("totalPlayersBadge").textContent = `Total Players: ${cachedPlayers.length}`;
