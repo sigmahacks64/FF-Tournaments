@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy &amp; Policy - Free Fire Tournament</title>
+  <link rel="preload" as="image" href="backgroundimg.png" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Same fixed background jo scroll nahi hoga */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.80)),
+                  url('backgroundimg.png') no-repeat center center;
+      background-size: cover;
+      z-index: -1;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #ffffff;
+      padding: 24px 14px 30px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      color: #ff9800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .header p {
+      font-size: 14px;
+      color: #ddd;
+      margin-top: 6px;
+    }
+
+    .card {
+      background: rgba(18, 18, 24, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 152, 0, 0.35);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55);
+      line-height: 1.7;
+    }
+
+    .safe-banner {
+      background: rgba(46, 204, 113, 0.16);
+      border: 1px solid #2ecc71;
+      color: #69f0ae;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 18px;
+      color: #ff9800;
+      margin: 18px 0 8px;
+    }
+
+    p, li {
+      font-size: 14.5px;
+      color: #e6e6e6;
+    }
+
+    ul {
+      margin-left: 20px;
+      margin-top: 6px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .btn-back {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 11px 22px;
+      background: linear-gradient(135deg, #ff9800, #ff5722);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .btn-back:hover {
+      opacity: 0.92;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      padding: 14px 10px;
+      font-size: 13px;
+      color: #ccc;
+      background: rgba(18, 18, 24, 0.78);
+      border-top: 1px solid rgba(255, 152, 0, 0.28);
+      border-radius: 10px;
+      max-width: 760px;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>Privacy &amp; Policy</h1>
+      <p>Free Fire Tournament Registration Portal</p>
+    </div>
+
+    <div class="card">
+      <div class="safe-banner">
+        100% Data Safety Guarantee: Aapka personal data hamare paas bilkul safe aur secure hai.
+      </div>
+
+      <h2>1. Hum Kaun Sa Data Collect Karte Hain?</h2>
+      <p>Tournament registration ke dauran hum sirf zaroori details lete hain:</p>
+      <ul>
+        <li><strong>Free Fire UID (FF UID):</strong> Player verification aur match entry ke liye.</li>
+        <li><strong>Player Name:</strong> Tournament list aur winner announcement ke liye.</li>
+        <li><strong>Mobile / WhatsApp Number:</strong> Room ID, Password aur tournament updates bhejne ke liye.</li>
+        <li><strong>Email (Optional):</strong> Sirf zaroorat padne par contact karne ke liye.</li>
+      </ul>
+
+      <h2>2. Aapke Data Ki Security</h2>
+      <p>
+        Aapka sara data securely store kiya jata hai aur ise sirf authorized <strong>Tournament Admin</strong> hi dekh sakta hai.
+        Hum aapka mobile number, UID ya email kisi bhi third-party company, advertiser ya anjaan vyakti ke sath <strong>kabhi share ya sell nahi karte</strong>.
+      </p>
+
+      <h2>3. Tournament Rules &amp; Duplicate Registration</h2>
+      <ul>
+        <li>Ek player apni FF UID aur WhatsApp number se sirf ek baar register kar sakta hai.</li>
+        <li>Galat ya fake details dene par registration cancel kiya ja sakta hai.</li>
+        <li>Tournament ke sabhi official updates hamare WhatsApp Channel par diye jayenge.</li>
+      </ul>
+
+      <h2>4. Consent (Sehmatti)</h2>
+      <p>
+        Registration form submit karte waqt Privacy &amp; Policy checkbox par tick karke aap is baat se sehmat hote hain ki aapki di gayi details ka use sirf tournament management ke liye kiya jaye.
+      </p>
+
+      <a href="index.html" class="btn-back">&larr; Back to Registration</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2027 <strong>Sigma Hack Product</strong>. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
